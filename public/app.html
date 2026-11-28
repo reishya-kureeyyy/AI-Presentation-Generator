@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presentasi Saya — Produk AI · Slides</title>
+<meta name="theme-color" content="#D9EEFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/slides.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="sky__cloud sky__cloud--1"></i><i class="sky__cloud sky__cloud--2"></i><i class="sky__cloud sky__cloud--3"></i></div>
+<div class="shell">
+  <nav class="nav">
+    <a class="brand" href="/"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span><span class="brand__tag">SLIDES</span></a>
+    <div class="nav__cta"><span class="nav__user" id="hello"></span><button class="btn btn--soft btn--sm" id="logout" type="button">Keluar</button></div>
+  </nav>
+  <main class="dash">
+    <div class="dash__head">
+      <div><span class="eyebrow fade-up">Dashboard</span><h1 class="dash__title fade-up" style="--d:1">Presentasi Saya</h1></div>
+      <a class="btn btn--primary btn--sm fade-up" id="newBtn" href="/buat" style="--d:2">✨ Buat Presentasi</a>
+    </div>
+    <form class="quick fade-up" id="quick" style="--d:2"><span class="quick__ic">✨</span><input id="quickQ" maxlength="2000" placeholder="Tulis topik presentasi… mis. Pengenalan AI untuk guru" aria-label="Topik presentasi"><button class="btn btn--primary btn--sm">Buat</button></form>
+    <div class="docs docs--wide" id="docs"><div class="empty">Memuat…</div></div>
+
+    <section style="margin-top:2rem">
+      <div class="section-title fade-up"><h2>Tema Default</h2></div>
+      <p class="muted fade-up" style="font-size:.76rem;text-align:center;margin:-.4rem 0 1rem">Dipakai otomatis untuk presentasi baru. Tema tiap presentasi tetap bisa diganti di editor.</p>
+      <div class="themes themes--wide" id="themes"></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer__strip" aria-hidden="true"></div><div class="footer__copy">© <span data-year></span> Produk AI · Slides</div></footer>
+</div>
+
+<script type="module" src="/assets/js/dashboard.js"></script>
+</body>
+</html>

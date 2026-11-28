@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Produk AI · Slides — Bikin Presentasi Otomatis dengan AI (PDF &amp; PPT)</title>
+<meta name="description" content="Tulis topik, AI menyusun presentasi lengkap: struktur, poin, gambar, dan catatan pembicara. 15 tema, editor interaktif, unduh PDF &amp; PowerPoint.">
+<meta name="theme-color" content="#D9EEFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/pixelify-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/slides.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="sky__cloud sky__cloud--1"></i><i class="sky__cloud sky__cloud--2"></i><i class="sky__cloud sky__cloud--3"></i></div>
+<div class="shell">
+  <nav class="nav">
+    <a class="brand" href="/"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span><span class="brand__tag">SLIDES</span></a>
+    <div class="nav__links"><a href="#tema">Tema</a></div>
+    <div class="nav__cta"><a class="btn btn--ghost btn--sm" href="/masuk">Masuk</a><a class="btn btn--primary btn--sm" href="/daftar?mode=daftar">Daftar</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero__text">
+      <span class="eyebrow fade-up">AI Presentation Generator</span>
+      <h1 class="hero__title fade-up" style="--d:1">Bikin Presentasi Otomatis <span class="hl">(PDF &amp; PPT)</span></h1>
+      <p class="hero__note fade-up" style="--d:2"><b>Note:</b> cukup tulis topiknya, AI yang susun slide, poin, gambar &amp; catatan pembicaranya.</p>
+      <form class="quick quick--hero fade-up" id="heroQ" style="--d:3"><span class="quick__ic">✨</span><input id="heroInput" maxlength="2000" placeholder="mis. Strategi pemasaran digital untuk UMKM" aria-label="Topik presentasi"><button class="btn btn--primary btn--sm">Buat Sekarang +</button></form>
+      <div class="hero__bullets fade-up" style="--d:4"><span class="chip">✦ 15 tema</span><span class="chip">✦ PDF &amp; PPT</span><span class="chip">✦ Foto otomatis</span></div>
+    </div>
+    <div class="hero__art fade-up" style="--d:2"><img src="/assets/img/hero.svg" alt="" width="640" height="420"></div>
+  </header>
+
+  <section class="section section--last" id="tema">
+    <div class="section-title fade-up"><h2>Pilih Tema (15)</h2></div>
+    <div class="themes themes--wide" id="themes"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__strip" aria-hidden="true"></div>
+    <div class="footer__inner">
+      <div><a class="brand" href="/"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span></a><p style="margin-top:.5rem;max-width:44ch">Alat bantu bikin presentasi. Data kamu hanya bisa dilihat oleh akunmu sendiri, kecuali kamu memilih membagikan link-nya.</p></div>
+      <div><a href="https://produkai.my.id" target="_blank" rel="noopener">Toko Produk AI ↗</a></div>
+    </div>
+    <div class="footer__copy">© <span data-year></span> Produk AI. Semua hak dilindungi.</div>
+  </footer>
+</div>
+<script type="module">
+import { initNav, fadeUp, $, api, toast } from '/assets/js/common.js';
+import { THEMES } from '/assets/js/themes.js';
+import { themeCard, mountThumbs } from '/assets/js/gallery.js';
+const me = await initNav();
+$('#heroQ').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = $('#heroInput').value.trim();
+  const target = '/buat' + (q ? '?q=' + encodeURIComponent(q) : '');
+  location.href = me ? target : '/daftar?mode=daftar&next=' + encodeURIComponent(target);
+});
+const box = $('#themes');
+box.innerHTML = THEMES.map((t, i) => themeCard(t, { d: i % 6 })).join('');
+mountThumbs(box);
+fadeUp(box);
+box.addEventListener('click', async (e) => {
+  const c = e.target.closest('.tcard'); if (!c) return;
+  const theme = c.dataset.theme;
+  if (!me) return (location.href = '/daftar?mode=daftar&theme=' + theme);
+  try { await api('/api/auth/me', { method: 'PATCH', body: { defaultTheme: theme } }); location.href = '/buat'; }
+  catch (err) { toast(err.message, 'error'); }
+});
+</script>
+</body>
+</html>

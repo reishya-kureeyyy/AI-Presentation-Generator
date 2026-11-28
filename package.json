@@ -1,0 +1,17 @@
+{
+  "name": "produkai-slides",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Produk AI · Slides — AI Presentation Generator: prompt → kerangka → slide lengkap. 15 tema, editor interaktif, ekspor PDF & PPT, link publik. Siap deploy di Vercel.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node dev-server.js",
+    "check": "node --check dev-server.js && for f in api/*.js api/*/*.js lib/*.js; do node --check $f || exit 1; done"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6",
+    "pg": "^8.13.1"
+  }
+}

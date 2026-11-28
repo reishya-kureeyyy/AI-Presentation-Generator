@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masuk / Daftar — Produk AI · Slides</title>
+<meta name="theme-color" content="#D9EEFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="sky__cloud sky__cloud--1"></i><i class="sky__cloud sky__cloud--2"></i></div>
+<div class="shell">
+  <div class="auth">
+    <div class="auth__art">
+      <a class="brand" href="/"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span><span class="brand__tag">SLIDES</span></a>
+      <h2 class="fade-up">Satu akun, semua dokumen lamaranmu.</h2>
+      <p class="fade-up" style="--d:1">Semua presentasimu tersimpan rapi. Edit lagi dari HP atau laptop, unduh PDF &amp; PPT kapan saja.</p>
+      <img src="/assets/img/hero.svg" alt="">
+    </div>
+    <div class="auth__box">
+      <a class="brand fade-up" href="/" style="margin-bottom:.4rem"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span><span class="brand__tag">SLIDES</span></a>
+      <h1 class="auth__title fade-up" id="title" style="--d:1">Selamat datang kembali</h1>
+      <p class="muted fade-up" id="lead" style="--d:1;font-size:.8rem">Masuk untuk melanjutkan dokumenmu.</p>
+      <div class="tabs fade-up" role="tablist" style="--d:2">
+        <button type="button" role="tab" data-mode="masuk" aria-selected="true">Masuk</button>
+        <button type="button" role="tab" data-mode="daftar" aria-selected="false">Daftar</button>
+      </div>
+      <form id="form" class="fade-up" style="--d:3" novalidate>
+        <div class="field" data-only="daftar" hidden>
+          <label for="name">Nama</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" placeholder="Nama lengkap kamu">
+        </div>
+        <div class="field">
+          <label for="email">Username (Gmail)</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="username" maxlength="120" placeholder="nama@gmail.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="Minimal 8 karakter" required>
+          <button type="button" id="togglePw" aria-label="Tampilkan password">👁</button></div>
+        </div>
+        <div class="alert alert--error" id="err" role="alert" hidden></div>
+        <button class="btn btn--primary btn--block" id="submit" type="submit">Masuk</button>
+      </form>
+      <p class="auth__foot fade-up" style="--d:4">Dengan mendaftar, data kamu disimpan aman dan hanya bisa diakses oleh akunmu.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

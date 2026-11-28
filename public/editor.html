@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Editor — Produk AI · Slides</title>
+<meta name="theme-color" content="#FBF5ED">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/slides.css">
+</head>
+<body class="sed-body">
+<header class="sed-bar">
+  <a class="btn btn--soft btn--xs" href="/app" title="Kembali">←</a>
+  <img class="brand__logo" src="/assets/img/logo-cube.svg" alt="" style="width:22px;height:22px">
+  <input class="title-input" id="title" maxlength="120" aria-label="Judul presentasi" value="Memuat…">
+  <span class="save-state" id="saveState"></span>
+  <div class="sed-bar__act">
+    <button type="button" class="btn btn--soft btn--xs" id="undo" title="Urungkan (Ctrl+Z)" disabled>↶</button>
+    <button type="button" class="btn btn--soft btn--sm" id="share">🔗 <span class="hide-sm">Bagikan</span></button>
+    <button type="button" class="btn btn--soft btn--sm" id="present">▶ <span class="hide-sm">Presentasi</span></button>
+    <button type="button" class="btn btn--primary btn--sm" id="pdf">⇩ PDF</button>
+    <button type="button" class="btn btn--primary btn--sm" id="ppt">⇩ PPT</button>
+  </div>
+</header>
+
+<div class="sed">
+  <aside class="sed__rail" aria-label="Daftar slide">
+    <ol class="rail" id="rail"></ol>
+    <button type="button" class="btn btn--ghost btn--sm rail__add" id="addSlide">+ Slide</button>
+  </aside>
+
+  <main class="sed__main">
+    <div class="sed__stagewrap">
+      <div class="slide-wrap stage is-editing" id="stage"><div class="scaler" id="stageScaler"></div></div>
+      <div class="stage-nav sed__nav"><button type="button" class="btn btn--soft btn--xs" id="prev" aria-label="Sebelumnya">‹</button><span id="stageInfo"></span><button type="button" class="btn btn--soft btn--xs" id="next" aria-label="Berikutnya">›</button></div>
+      <p class="field__hint sed__tip">💡 Klik teks di slide untuk mengedit langsung. <b>Enter</b> = poin baru, <b>Backspace</b> di poin kosong = hapus poin.</p>
+    </div>
+  </main>
+
+  <aside class="sed__panel">
+    <div class="seg seg--full" role="tablist"><button type="button" role="tab" data-tab="slide" aria-selected="true">Slide</button><button type="button" role="tab" data-tab="theme" aria-selected="false">Tema</button><button type="button" role="tab" data-tab="deck" aria-selected="false">Presentasi</button></div>
+    <div class="pnl" id="pnlSlide"></div>
+    <div class="pnl" id="pnlTheme" hidden><div class="theme-list" id="themeList"></div><label class="check" style="margin-top:.6rem"><input type="checkbox" id="asDefault"> Jadikan tema default</label></div>
+    <div class="pnl" id="pnlDeck" hidden></div>
+  </aside>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__top"><h2 class="modal__title" id="modalTitle"></h2><button type="button" class="modal__x" data-close aria-label="Tutup">×</button></div>
+  <div id="modalBody"></div>
+</div></div>
+<div class="show" id="show" hidden><div class="show__stage" id="showStage"><div class="scaler" id="showScaler"></div></div>
+  <div class="show__notes" id="showNotes" hidden></div>
+  <div class="show__bar"><button type="button" id="showPrev" aria-label="Sebelumnya">‹</button><span id="showInfo"></span><button type="button" id="showNext" aria-label="Berikutnya">›</button><button type="button" id="showNoteBtn" aria-label="Catatan pembicara" title="Catatan pembicara (N)">✎</button><button type="button" id="showClose" aria-label="Tutup presentasi">✕</button></div></div>
+<div class="print-root" id="printRoot"></div>
+<script type="module" src="/assets/js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buat Presentasi — Produk AI · Slides</title>
+<meta name="theme-color" content="#D9EEFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/slides.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="sky__cloud sky__cloud--1"></i><i class="sky__cloud sky__cloud--2"></i><i class="sky__cloud sky__cloud--3"></i></div>
+<div class="shell">
+  <nav class="nav">
+    <a class="brand" href="/"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span><span class="brand__tag">SLIDES</span></a>
+    <div class="nav__cta"><span class="nav__user" id="hello"></span><a class="btn btn--soft btn--sm" href="/app">Presentasi Saya</a></div>
+  </nav>
+
+  <main class="wiz">
+    <ol class="wiz__steps" aria-label="Langkah">
+      <li data-s="1" class="is-on"><b>1</b>Prompt</li><li data-s="2"><b>2</b>Kerangka</li><li data-s="3"><b>3</b>Tema</li>
+    </ol>
+
+    <!-- Langkah 1 -->
+    <section class="wiz__pane" id="s1">
+      <h1 class="wiz__title">Mau presentasi tentang apa?</h1>
+      <p class="wiz__sub">Tulis topik singkat atau tempel catatanmu — AI menyusun kerangkanya.</p>
+      <div class="seg seg--wide" role="tablist" aria-label="Sumber">
+        <button type="button" role="tab" data-mode="topic" aria-selected="true">✨ Dari topik</button>
+        <button type="button" role="tab" data-mode="text" aria-selected="false">📄 Dari teks / catatan</button>
+      </div>
+      <div class="prompt-box">
+        <textarea id="input" rows="4" maxlength="20000" placeholder="mis. Strategi pemasaran digital untuk UMKM kuliner"></textarea>
+        <div class="prompt-box__foot"><span class="muted small" id="count">0 / 2.000</span></div>
+      </div>
+      <div class="ex" id="examples"></div>
+      <div class="opts">
+        <label class="opt"><span>Jumlah slide</span><select class="input" id="oCount"></select></label>
+        <label class="opt"><span>Bahasa</span><select class="input" id="oLang"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+        <label class="opt"><span>Gaya</span><select class="input" id="oTone"><option value="profesional">Profesional</option><option value="santai">Santai</option><option value="edukatif">Edukatif</option><option value="persuasif">Persuasif</option><option value="kreatif">Kreatif</option></select></label>
+        <label class="opt opt--wide"><span>Audiens <em>(opsional)</em></span><input class="input" id="oAud" maxlength="120" placeholder="mis. pemilik UMKM, mahasiswa, atasan"></label>
+        <label class="check opt--check"><input type="checkbox" id="oImg" checked> Tambahkan foto otomatis</label>
+      </div>
+      <div class="wiz__act"><button type="button" class="btn btn--primary gen-btn" id="toOutline"><span>✨</span><span> Buat Kerangka</span></button></div>
+    </section>
+
+    <!-- Langkah 2 -->
+    <section class="wiz__pane" id="s2" hidden>
+      <h1 class="wiz__title">Periksa kerangkanya</h1>
+      <p class="wiz__sub">Ubah judul, isi poin, urutan, atau jenis slide sebelum AI menulis lengkap.</p>
+      <div class="field"><label for="deckTitle">Judul presentasi</label><input id="deckTitle" maxlength="120"></div>
+      <ol class="ol" id="outline"></ol>
+      <button type="button" class="btn btn--ghost btn--sm" id="addOutline">+ Tambah slide</button>
+      <div class="wiz__act"><button type="button" class="btn btn--soft btn--sm" data-back="1">← Ubah prompt</button><button type="button" class="btn btn--primary btn--sm" id="toTheme">Pilih tema →</button></div>
+    </section>
+
+    <!-- Langkah 3 -->
+    <section class="wiz__pane" id="s3" hidden>
+      <h1 class="wiz__title">Pilih tema</h1>
+      <p class="wiz__sub">Bisa diganti kapan saja di editor.</p>
+      <div class="themes themes--wide" id="themes"></div>
+      <div class="wiz__act wiz__act--sticky"><button type="button" class="btn btn--soft btn--sm" data-back="2">← Kerangka</button><button type="button" class="btn btn--primary gen-btn" id="build"><span>✨</span><span> Buat Presentasi</span></button></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer__strip" aria-hidden="true"></div><div class="footer__copy">© <span data-year></span> Produk AI · Slides</div></footer>
+</div>
+
+<div class="busy-ov" id="busy" hidden><div class="busy-ov__box"><div class="busy-ov__spin"></div><b id="busyTitle">AI sedang bekerja…</b><span id="busyMsg" class="muted small"></span></div></div>
+<script type="module" src="/assets/js/create.js"></script>
+</body>
+</html>

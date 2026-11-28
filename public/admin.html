@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Produk AI · Slides</title>
+<meta name="theme-color" content="#D9EEFF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/slides.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="sky__cloud sky__cloud--1"></i><i class="sky__cloud sky__cloud--2"></i></div>
+<div class="shell shell--wide">
+  <nav class="nav">
+    <a class="brand" href="/"><img class="brand__logo" src="/assets/img/logo-cube.svg" alt=""><span class="brand__name">Produk AI</span><span class="brand__tag">ADMIN</span></a>
+    <div class="nav__cta"><span class="nav__user" id="hello"></span><a class="btn btn--soft btn--sm" href="/app">Presentasi Saya</a><button class="btn btn--soft btn--sm" id="logout" type="button">Keluar</button></div>
+  </nav>
+
+  <div class="adm" id="adm" hidden>
+    <aside class="adm__nav" role="tablist" aria-label="Menu admin">
+      <button type="button" role="tab" data-tab="overview" aria-selected="true"><span>▦</span>Ringkasan</button>
+      <button type="button" role="tab" data-tab="users" aria-selected="false"><span>☺</span>Pengguna</button>
+      <button type="button" role="tab" data-tab="documents" aria-selected="false"><span>▤</span>Presentasi</button>
+      <button type="button" role="tab" data-tab="events" aria-selected="false"><span>≡</span>Aktivitas</button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false"><span>⚙</span>Pengaturan</button>
+    </aside>
+
+    <main class="adm__main">
+      <!-- ===== Ringkasan ===== -->
+      <section id="tab-overview" class="adm__tab">
+        <div class="adm__head">
+          <div><span class="eyebrow">Dashboard Admin</span><h1 class="dash__title">Ringkasan &amp; Trafik</h1></div>
+          <div class="adm__filters">
+            <div class="seg" id="range" role="radiogroup" aria-label="Rentang waktu">
+              <button type="button" data-days="7" aria-checked="false" role="radio">7 hari</button>
+              <button type="button" data-days="30" aria-checked="true" role="radio">30 hari</button>
+              <button type="button" data-days="90" aria-checked="false" role="radio">90 hari</button>
+              <button type="button" data-days="365" aria-checked="false" role="radio">1 tahun</button>
+            </div>
+            <button type="button" class="btn btn--soft btn--sm" id="refresh" title="Muat ulang">↻</button>
+          </div>
+        </div>
+        <div id="ovBody" class="ov"><div class="empty">Memuat statistik…</div></div>
+      </section>
+
+      <!-- ===== Pengguna ===== -->
+      <section id="tab-users" class="adm__tab" hidden>
+        <div class="adm__head">
+          <div><span class="eyebrow">Kelola</span><h1 class="dash__title">Pengguna</h1></div>
+          <div class="adm__filters">
+            <button type="button" class="btn btn--soft btn--sm" id="exportUsers">⇩ Ekspor CSV</button>
+            <button type="button" class="btn btn--primary btn--sm" id="addUser">+ Tambah Pengguna</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input class="input" type="search" id="uQ" placeholder="Cari nama atau Gmail…" aria-label="Cari pengguna">
+          <select class="input" id="uFilter" aria-label="Filter pengguna">
+            <option value="all">Semua</option><option value="active">Aktif 7 hari terakhir</option><option value="inactive">Tidak aktif &gt; 30 hari</option>
+            <option value="admin">Admin</option><option value="blocked">Diblokir</option>
+          </select>
+          <select class="input" id="uSort" aria-label="Urutkan pengguna">
+            <option value="newest">Terbaru daftar</option><option value="oldest">Terlama daftar</option><option value="seen">Terakhir aktif</option>
+            <option value="name">Nama A–Z</option><option value="docs">Dokumen terbanyak</option><option value="generates">Generate terbanyak</option>
+          </select>
+        </div>
+        <div id="uList"></div>
+      </section>
+
+      <!-- ===== Dokumen ===== -->
+      <section id="tab-documents" class="adm__tab" hidden>
+        <div class="adm__head"><div><span class="eyebrow">Kelola</span><h1 class="dash__title">Presentasi</h1></div></div>
+        <div class="toolbar">
+          <input class="input" type="search" id="dQ" placeholder="Cari judul, topik, atau pemilik…" aria-label="Cari dokumen">
+          <select class="input" id="dTheme" aria-label="Filter tema"><option value="">Semua tema</option></select>
+          <select class="input" id="dStatus" aria-label="Filter status"><option value="">Semua status</option><option value="ready">Dibuat AI</option><option value="draft">Draf</option><option value="public">Publik</option></select>
+        </div>
+        <div class="chipline" id="dUserChip" hidden></div>
+        <div id="dList"></div>
+      </section>
+
+      <!-- ===== Aktivitas ===== -->
+      <section id="tab-events" class="adm__tab" hidden>
+        <div class="adm__head"><div><span class="eyebrow">Log</span><h1 class="dash__title">Aktivitas</h1></div></div>
+        <div class="toolbar">
+          <select class="input" id="eType" aria-label="Jenis aktivitas">
+            <option value="">Semua aktivitas</option><option value="register">Pendaftaran</option><option value="login">Login</option>
+            <option value="generate">Generate</option><option value="admin">Aksi admin</option>
+          </select>
+        </div>
+        <div id="eList"></div>
+      </section>
+
+      <!-- ===== Pengaturan ===== -->
+      <section id="tab-settings" class="adm__tab" hidden>
+        <div class="adm__head"><div><span class="eyebrow">Penyesuaian</span><h1 class="dash__title">Pengaturan Aplikasi</h1></div></div>
+        <div id="sBody"><div class="empty">Memuat…</div></div>
+      </section>
+    </main>
+  </div>
+  <div id="denied" class="empty" style="min-height:60vh" hidden><img src="/assets/img/empty.svg" alt=""><h1 class="dash__title">Khusus Admin</h1><p>Akunmu tidak punya akses ke halaman ini.</p><a class="btn btn--primary btn--sm" href="/app">Ke Presentasi Saya</a></div>
+  <footer class="footer"><div class="footer__copy">© <span data-year></span> Produk AI · Admin</div></footer>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal__box modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__top"><h2 class="modal__title" id="modalTitle"></h2><button type="button" class="modal__x" data-close aria-label="Tutup">×</button></div>
+  <div id="modalBody"></div>
+</div></div>
+<div class="modal" id="confirm" hidden><div class="modal__box" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle">
+  <h2 class="modal__title" id="cfTitle">Yakin?</h2><p id="cfMsg" class="muted" style="font-size:.84rem"></p>
+  <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem"><button type="button" class="btn btn--soft btn--sm" data-cf="0">Batal</button><button type="button" class="btn btn--sm" data-cf="1" id="cfOk">Ya</button></div>
+</div></div>
+<div class="chart-tip" id="tip" hidden></div>
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>
