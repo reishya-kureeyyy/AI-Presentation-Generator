@@ -19,7 +19,7 @@ Hasilnya bisa diedit langsung di slide, diganti ke salah satu dari 15 tema, lalu
   - "Lebih singkat", "Tambah contoh nyata", "Ubah jadi kartu", atau perintah bebas.
   - Bisa juga **membuat slide baru dengan AI** dari satu kalimat.
 - **Gambar:**
-  - Foto otomatis dari **Pexels** (gratis, nama fotografer dicantumkan).
+  - Foto otomatis dari **Unsplash** atau **Pexels** (gratis, nama fotografer dicantumkan).
   - Bisa juga cari foto sendiri, unggah dari komputer (dikompres otomatis), atau pakai ilustrasi abstrak bawaan.
 - **15 tema** yang bisa diganti kapan saja, plus tema default per akun.
 - **Ekspor:**
@@ -39,7 +39,7 @@ Hasilnya bisa diedit langsung di slide, diganti ke salah satu dari 15 tema, lalu
 | Backend | **Vercel Serverless Functions** (Node 20, folder `api/`) | Gratis di paket Hobby, deploy otomatis dari GitHub. |
 | Database | **Neon Postgres** (integrasi Vercel) | Gratis 0,5 GB, tabel dibuat otomatis saat pertama dipakai. |
 | AI | **Google Gemini** (`gemini-2.5-flash`, default) **atau OpenAI** (`gpt-5-mini`) | Gemini punya kuota gratis. OpenAI bisa dipakai cukup dengan mengisi `OPENAI_API_KEY`. |
-| Foto | **Pexels API** | Gratis, legal dipakai, 200 permintaan/jam. |
+| Foto | **Unsplash API** (atau Pexels) | Gratis dan legal dipakai. Unsplash: 50 permintaan/jam (mode demo), 5.000/jam setelah disetujui. |
 | Ekspor PPT | **PptxGenJS** (disertakan di `public/assets/vendor`) | Menghasilkan .pptx asli langsung di browser, tanpa beban server. |
 
 > **Kenapa bukan Next.js + Tailwind?** Hasil akhirnya sama-sama bisa di-deploy ke Vercel. Stack ini dipilih supaya serupa dengan dua project kamu sebelumnya: satu cara pasang, satu gaya kode, dan tanpa langkah build. Jika nanti tim bertambah dan butuh komponen React, bagian `api/` dan `lib/` bisa dipindahkan ke Next.js (Route Handlers) hampir tanpa perubahan.
@@ -61,9 +61,14 @@ Hasilnya bisa diedit langsung di slide, diganti ke salah satu dari 15 tema, lalu
 1. Buka https://platform.openai.com/api-keys, klik **Create new secret key**, lalu salin (diawali `sk-…`).
 2. Isi saldo di **Settings → Billing**. Tanpa saldo, permintaan akan ditolak.
 
-**C. Pexels (opsional, untuk foto otomatis, gratis)**
-1. Daftar di https://www.pexels.com/join, lalu buka https://www.pexels.com/api/new/.
-2. Isi nama aplikasi dan URL situs (boleh URL Vercel-mu nanti), lalu salin **API key**.
+**C. Unsplash (disarankan, untuk foto otomatis, gratis)**
+1. Daftar/masuk di https://unsplash.com/join, lalu buka https://unsplash.com/oauth/applications.
+2. Klik **New Application**, centang semua persetujuan pedoman API, lalu isi nama (misalnya `Produk AI Slides`) dan deskripsi singkat.
+3. Di halaman aplikasi, salin **Access Key**. *Secret Key* tidak dipakai.
+4. Aplikasi baru berstatus **Demo** (50 pencarian/jam, cukup untuk mulai). Hasil pencarian disimpan sementara di server supaya hemat kuota.
+   Setelah situs ramai, klik **Apply for Production** di halaman aplikasi Unsplash (gratis, naik ke 5.000/jam). Unsplash akan memeriksa bahwa nama fotografer dan Unsplash dicantumkan; aplikasi ini sudah melakukannya.
+
+> **Pexels:** pendaftaran API key baru di Pexels sedang ditutup. Kalau kamu sudah punya kuncinya, isi `PEXELS_API_KEY` dan aplikasi tetap mendukungnya.
 
 > Simpan semua kunci di tempat aman. **Jangan** taruh kunci di dalam file kode atau di GitHub, cukup di Environment Variables Vercel.
 
@@ -108,7 +113,9 @@ Buka **Settings → Environment Variables**. Untuk **setiap** variabel, centang 
 | `AI_PROVIDER` | `gemini` atau `openai`. Hanya perlu diisi kalau **kedua** kunci diisi dan ingin memaksa salah satunya | opsional |
 | `GEMINI_MODEL` | Default `gemini-2.5-flash` | opsional |
 | `OPENAI_MODEL` | Default `gpt-5-mini` (bisa diganti `gpt-5`, `gpt-4.1-mini`, dll.) | opsional |
-| `PEXELS_API_KEY` | Kunci dari langkah 1C. Tanpa ini, foto otomatis diganti ilustrasi dan pengguna tetap bisa unggah foto sendiri | disarankan |
+| `UNSPLASH_ACCESS_KEY` | Access Key dari langkah 1C. Tanpa kunci foto, slide memakai ilustrasi dan pengguna tetap bisa unggah foto sendiri | disarankan |
+| `PEXELS_API_KEY` | Hanya jika kamu sudah punya kunci Pexels (alternatif Unsplash) | opsional |
+| `PHOTO_PROVIDER` | `unsplash` atau `pexels`. Hanya perlu diisi kalau **kedua** kunci foto diisi | opsional |
 | `AI_DAILY_LIMIT` | Batas permintaan AI per akun per hari, misalnya `30` (bisa diubah dari admin) | opsional |
 
 > ⚠️ **Jangan mengganti `AUTH_SECRET`** setelah situs dipakai, karena semua pengguna akan ter-logout.
@@ -128,7 +135,7 @@ Setiap kali mengubah Environment Variables, lakukan Redeploy lagi.
    2. Coba **Tulis ulang dengan AI**, ganti tema, dan tambah slide.
    3. Unduh **PDF** dan **PPT**.
 5. Klik **Bagikan**, nyalakan link publik, lalu buka `/p/...` di HP.
-6. Buka **Admin → Pengaturan** dan pastikan tertulis model AI aktif serta Pexels ✓.
+6. Buka **Admin → Pengaturan** dan pastikan tertulis model AI aktif serta Foto otomatis ✓ Unsplash.
 
 ### Langkah 9 (opsional): Domain sendiri, misalnya `slides.produkai.my.id`
 1. Di Vercel, buka **Settings → Domains**, ketik `slides.produkai.my.id`, lalu **Add**.
@@ -153,7 +160,7 @@ api/                         (11 serverless function — batas paket Hobby: 12)
   auth/                      login, register, logout, me
   documents/                 daftar, buat, ubah, hapus presentasi (+ link publik)
   generate.js                AI: kerangka, isi slide, tulis ulang slide (Gemini/OpenAI, cadangan: template)
-  images.js                  cari foto Pexels + proxy gambar untuk ekspor PPT
+  images.js                  cari foto Unsplash/Pexels + proxy gambar untuk ekspor PPT
   public.js                  data presentasi publik untuk /p/<slug>
   site.js                    catat kunjungan + pengaturan publik (pengumuman)
   admin.js                   API dashboard admin
@@ -171,16 +178,16 @@ public/
 ```
 
 ## Batasan yang perlu diketahui
-- Maksimal **40 slide** dan **±3,8 MB** per presentasi. Foto Pexels hanya disimpan sebagai link sehingga tidak memakan kuota, sedangkan foto unggahan disimpan di database (dikompres otomatis).
+- Maksimal **40 slide** dan **±3,8 MB** per presentasi. Foto Unsplash/Pexels hanya disimpan sebagai link sehingga tidak memakan kuota, sedangkan foto unggahan disimpan di database (dikompres otomatis).
 - AI membutuhkan 10–40 detik untuk membuat seluruh slide. Batas waktu function sudah diatur 60 detik di `vercel.json`.
-- Kuota gratis Gemini dan Pexels terbatas. Kuota per akun bisa diatur dari **Admin → Pengaturan** atau per pengguna.
+- Kuota gratis Gemini dan Unsplash (50 pencarian/jam saat Demo) terbatas. Kuota per akun bisa diatur dari **Admin → Pengaturan** atau per pengguna.
 - Font di PPT memakai font tema. Di Google Slides tampilannya identik. Di PowerPoint, pasang font temanya dari Google Fonts (gratis) supaya identik.
 - PDF dibuat lewat dialog cetak browser. Pilih **Simpan sebagai PDF** dan aktifkan **Grafis latar belakang** bila ada.
 
 ## Keamanan & privasi
 - Password di-hash (bcrypt). Sesi memakai cookie HttpOnly. Ada perlindungan CSRF dan pembatasan percobaan login.
 - API key hanya ada di server (Environment Variables) dan tidak pernah dikirim ke browser.
-- Data dibersihkan server: jenis slide divalidasi, dan gambar hanya diterima dari `images.pexels.com` atau unggahan `data:image/*`.
+- Data dibersihkan server: jenis slide divalidasi, dan gambar hanya diterima dari `images.unsplash.com`, `images.pexels.com`, atau unggahan `data:image/*`.
 - Hanya teks topik/catatan yang dikirim ke AI. Foto unggahan tidak dikirim.
 - Presentasi hanya bisa dilihat pemiliknya, kecuali pemilik menyalakan link publik. Halaman publik diberi `noindex`.
 
@@ -190,6 +197,6 @@ public/
 | Tidak bisa login / error 500 | Cek `DATABASE_URL` & `AUTH_SECRET`, lalu Redeploy. |
 | Login di link Preview gagal | Variabel belum dicentang untuk **Preview**. |
 | Selalu "mode template" | API key AI belum diisi atau salah, saldo OpenAI habis, atau AI dimatikan di **Admin → Pengaturan**. Lihat **Admin → Aktivitas** untuk pesan error-nya. |
-| Foto tidak muncul otomatis | `PEXELS_API_KEY` belum diisi atau kuota per jam habis. Coba lagi nanti, atau unggah foto sendiri. |
+| Foto tidak muncul otomatis | `UNSPLASH_ACCESS_KEY` belum diisi (lalu Redeploy), atau kuota per jam habis. Tunggu sejam, ajukan **Production** di Unsplash, atau unggah foto sendiri. |
 | PPT gagal diunduh | Muat ulang halaman. Pastikan browser tidak memblokir unduhan. |
 | Menu Admin tidak muncul | Cek `ADMIN_EMAILS` (huruf kecil), Redeploy, lalu keluar dan masuk lagi. |

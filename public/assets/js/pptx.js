@@ -285,7 +285,7 @@ export async function exportPptx(D, themeId, fileName = 'Presentasi') {
       if (src) await image(src, X, Y - 6, BW, BH - 30); else box(X, Y - 6, BW, BH - 30, c.sf);
       if (has(p.body)) text(p.body, X, Y + BH - 26, BW, 26, { size: 17, color: c.mut });
     }
-    if (p.image?.credit && IMG_CREDIT.includes(L)) text(`Foto: ${p.image.credit} / Pexels`, 760, 700, 440, 14, { size: 10, color: c.mut, align: 'right' });
+    if (p.image?.credit && IMG_CREDIT.includes(L)) text(`Foto: ${p.image.credit} / ${p.image.provider || 'Pexels'}`, 760, 700, 440, 14, { size: 10, color: c.mut, align: 'right' });
   }
 
   await pptx.writeFile({ fileName: fileName + '.pptx' });

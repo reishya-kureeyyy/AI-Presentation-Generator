@@ -6,6 +6,7 @@ import { route, send, body, str, HttpError } from '../lib/http.js';
 import { requireAdmin, isAdmin, adminEmails } from '../lib/auth.js';
 import { THEME_IDS } from '../lib/themes.js';
 import { getSettings, saveSettings } from '../lib/settings.js';
+import { photoProvider } from '../lib/photos.js';
 
 const GMAIL = /^[a-z0-9._%+-]+@(gmail|googlemail)\.com$/;
 const PER = 20;
@@ -289,7 +290,7 @@ async function settingsOut() {
     system: {
       gemini: !!(process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY),
       model: process.env.AI_PROVIDER === 'openai' || (!process.env.GEMINI_API_KEY && process.env.OPENAI_API_KEY) ? `OpenAI · ${process.env.OPENAI_MODEL || 'gpt-5-mini'}` : `Gemini · ${process.env.GEMINI_MODEL || 'gemini-2.5-flash'}`,
-      pexels: !!process.env.PEXELS_API_KEY,
+      photos: photoProvider(),
       adminEmails: adminEmails().length,
       envLimit: parseInt(process.env.AI_DAILY_LIMIT || '20', 10) || 20,
     },

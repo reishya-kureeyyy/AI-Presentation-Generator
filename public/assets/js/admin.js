@@ -486,7 +486,7 @@ async function loadSettings() {
           <dl class="kv">
             <dt>API key AI</dt><dd>${system.gemini ? '<span class="pill">✓ Terpasang</span>' : '<span class="pill pill--warn">Belum diisi</span>'}</dd>
             <dt>Model AI</dt><dd><code>${esc(system.model)}</code></dd>
-            <dt>Foto otomatis (Pexels)</dt><dd>${system.pexels ? '<span class="pill">✓ Aktif</span>' : '<span class="pill pill--warn">PEXELS_API_KEY belum diisi</span>'}</dd>
+            <dt>Foto otomatis</dt><dd>${system.photos ? `<span class="pill">✓ ${system.photos === 'unsplash' ? 'Unsplash' : 'Pexels'}</span>` : '<span class="pill pill--warn">UNSPLASH_ACCESS_KEY belum diisi</span>'}</dd>
             <dt>Admin utama (ADMIN_EMAILS)</dt><dd>${num(system.adminEmails)} email</dd>
             <dt>AI_DAILY_LIMIT di Vercel</dt><dd>${num(system.envLimit)} (dipakai sampai diubah di sini)</dd>
           </dl>

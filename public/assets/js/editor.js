@@ -263,7 +263,7 @@ function drawPanel() {
     ${IMG_LAYOUTS.includes(L) ? `<div class="field"><label>Gambar</label>
       <div class="img-pick"><div class="img-pick__prev"${img?.src ? ` style="background-image:url('${esc(img.src)}')"` : ''}>${img?.src ? '' : '＋'}</div>
       <div class="img-pick__act"><button type="button" class="btn btn--soft btn--xs" id="pImg">${img?.src ? 'Ganti' : 'Pilih gambar'}</button>${img?.src ? '<button type="button" class="btn btn--danger btn--xs" id="pImgDel">Hapus</button>' : ''}</div></div>
-      ${img?.credit ? `<div class="field__hint">Foto: <a href="${esc(img.link || 'https://www.pexels.com')}" target="_blank" rel="noopener">${esc(img.credit)}</a> / Pexels</div>` : ''}
+      ${img?.credit ? `<div class="field__hint">Foto: ${img.link ? `<a href="${esc(img.link)}" target="_blank" rel="noopener">${esc(img.credit)}</a>` : esc(img.credit)} / ${esc(img.provider || 'bank foto')}</div>` : ''}
       ${['bullets', 'text'].includes(L) && img?.src ? `<label class="check"><input type="checkbox" id="pLeft" ${s.imageSide === 'left' ? 'checked' : ''}> Gambar di kiri</label>` : ''}</div>` : ''}
     <div class="field"><label for="pNotes">Catatan pembicara <span class="opt">(ikut ke PPT)</span></label><textarea id="pNotes" rows="4" maxlength="2000" placeholder="Apa yang akan kamu ucapkan di slide ini…">${esc(s.notes || '')}</textarea></div>
     <div class="ai-box">
@@ -334,20 +334,25 @@ async function fillImages(ids) {
   const targets = D.slides.filter((s) => (!ids || ids.includes(s.id)) && IMG_LAYOUTS.includes(s.layout) && !s.image && !s.noImage && s.imageQuery);
   if (!targets.length) return;
   state('Mencari foto…');
-  let filled = 0, noKey = false;
+  let filled = 0, noKey = false, lastProv = '';
   for (const s of targets) {
     try {
       const r = await searchImages(s.imageQuery);
       if (!r.provider) { noKey = true; break; }
+      lastProv = r.provider;
       const used = usedImgs();
       const pick = r.images.find((x) => !used.has(x.src)) || r.images[0];
-      if (pick) { s.image = { src: pick.src, credit: pick.credit, link: pick.link, provider: 'Pexels', alt: pick.alt }; filled++; refreshThumb(s.id); if (s.id === cur) { drawStage(); drawPanel(); } }
+      if (pick) { s.image = imgFrom(pick); trackPick(pick); filled++; refreshThumb(s.id); if (s.id === cur) { drawStage(); drawPanel(); } }
     } catch (e) { if (e.status === 429) { toast(e.message, 'error'); break; } }
   }
-  if (filled) { drawRail(); save(); toast(`${filled} foto ditambahkan dari Pexels`, 'ok'); }
+  if (filled) { drawRail(); save(); toast(`${filled} foto ditambahkan dari ${lastProv || 'bank foto'}`, 'ok'); }
   else state('Tersimpan ✓');
-  if (noKey && !ids) toast('Foto otomatis butuh PEXELS_API_KEY. Kamu tetap bisa unggah gambar sendiri.');
+  if (noKey && !ids) toast('Foto otomatis belum aktif (admin perlu mengisi UNSPLASH_ACCESS_KEY). Kamu tetap bisa unggah gambar sendiri.');
 }
+
+// Simpan hanya data yang perlu; Unsplash wajib diberi tahu saat foto dipilih.
+const imgFrom = (x) => ({ src: x.src, credit: x.credit, link: x.link, provider: x.provider || 'Pexels', alt: x.alt });
+const trackPick = (x) => { if (x.track) api('/api/images', { method: 'POST', body: { track: x.track } }).catch(() => {}); };
 
 function pickImage() {
   const s = current();
@@ -360,18 +365,20 @@ function pickImage() {
     if (t === 'search') {
       box.innerHTML = `<form class="ai-new__row" id="imgForm"><input class="input" id="imgQ" maxlength="80" value="${esc(s.imageQuery || s.title || '')}" placeholder="Kata kunci (lebih baik bahasa Inggris)"><button class="btn btn--primary btn--sm">Cari</button></form>
         <div class="img-grid" id="imgGrid"><p class="muted small">Ketik kata kunci lalu Cari.</p></div>
-        <p class="field__hint">Foto gratis dari <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>. Nama fotografer otomatis dicantumkan.</p>`;
+        <p class="field__hint" id="imgSrcHint">Foto gratis dari bank foto. Nama fotografer otomatis dicantumkan.</p>`;
       const run = async () => {
         const q = $('#imgQ').value.trim(); if (!q) return;
         $('#imgGrid').innerHTML = '<p class="muted small">Mencari…</p>';
         try {
           const r = await searchImages(q);
           if (!r.provider) { $('#imgGrid').innerHTML = `<p class="muted small">${esc(r.note)}</p>`; return; }
+          const home = r.provider === 'Unsplash' ? 'https://unsplash.com/?utm_source=produkai_slides&utm_medium=referral' : 'https://www.pexels.com';
+          $('#imgSrcHint').innerHTML = `Foto gratis dari <a href="${home}" target="_blank" rel="noopener">${esc(r.provider)}</a>. Nama fotografer otomatis dicantumkan.`;
           $('#imgGrid').innerHTML = r.images.map((x, i) => `<button type="button" class="img-grid__it" data-i="${i}" title="${esc(x.alt || '')}"><img src="${esc(x.thumb)}" alt="${esc(x.alt || '')}" loading="lazy"><span>${esc(x.credit)}</span></button>`).join('') || '<p class="muted small">Tidak ada hasil. Coba kata kunci lain (bahasa Inggris).</p>';
           $('#imgGrid').onclick = (e) => {
             const it = e.target.closest('[data-i]'); if (!it) return;
             const x = r.images[+it.dataset.i];
-            snap(); s.image = { src: x.src, credit: x.credit, link: x.link, provider: 'Pexels', alt: x.alt }; s.imageQuery = q; delete s.noImage;
+            snap(); s.image = imgFrom(x); trackPick(x); s.imageQuery = q; delete s.noImage;
             closeModal(); drawStage(); drawPanel(); refreshThumb(); save();
           };
         } catch (er) { $('#imgGrid').innerHTML = `<p class="muted small">${esc(er.message)}</p>`; }
@@ -385,7 +392,7 @@ function pickImage() {
         const f = e.target.files[0]; if (!f) return;
         try {
           const url = await compressImage(f, 1400, 0.8);
-          if (new Blob([JSON.stringify(D)]).size + url.length > MAX_BYTES) return toast('Presentasi sudah terlalu besar. Pakai foto Pexels atau hapus beberapa gambar unggahan.', 'error');
+          if (new Blob([JSON.stringify(D)]).size + url.length > MAX_BYTES) return toast('Presentasi sudah terlalu besar. Pakai foto dari pencarian atau hapus beberapa gambar unggahan.', 'error');
           snap(); s.image = { src: url }; delete s.noImage; closeModal(); drawStage(); drawPanel(); refreshThumb(); save();
         } catch { toast('Gagal membaca gambar.', 'error'); }
       });
